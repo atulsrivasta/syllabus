@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EduRobo India | AI & Robotics Curriculum for Classes 1-12</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f0f7ff;
+      color: #1a2c3e;
+      line-height: 1.4;
+      scroll-behavior: smooth;
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 3rem;
+    }
+
+    /* header */
+    .hero {
+      text-align: center;
+      padding: 2rem 1rem 1.5rem;
+      background: linear-gradient(135deg, #0b2b3b, #144d66);
+      border-radius: 2rem;
+      margin-bottom: 2rem;
+      color: white;
+      box-shadow: 0 12px 20px -12px rgba(0,0,0,0.2);
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero .tagline {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.8rem;
+      margin: 1.8rem 0 0.5rem;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(4px);
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    /* grade grid – mobile first */
+    .grade-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* each grade card */
+    .grade-card {
+      background: white;
+      border-radius: 1.75rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      overflow: hidden;
+      transition: transform 0.1s ease, box-shadow 0.2s;
+    }
+
+    .grade-card:hover {
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .grade-header {
+      background: #1e6f5c;
+      background: linear-gradient(98deg, #1e6f5c 0%, #289672 100%);
+      padding: 1rem 1.5rem;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .grade-header h2 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .grade-header .grade-sub {
+      background: rgba(255,255,240,0.2);
+      padding: 0.3rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .toggle-icon {
+      font-size: 1.8rem;
+      font-weight: 300;
+      transition: transform 0.2s;
+    }
+
+    /* modules section (collapsible) */
+    .modules-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.33, 1, 0.68, 1);
+      background: #ffffff;
+    }
+
+    .modules-wrapper.open {
+      max-height: 3000px; /* enough for all content */
+    }
+
+    .modules-inner {
+      padding: 1.5rem;
+    }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin: 1rem 0 0.8rem 0;
+      color: #0f4c5f;
+      border-left: 4px solid #f4a261;
+      padding-left: 0.75rem;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chip {
+      background: #eef2f5;
+      padding: 0.45rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #1e4a5f;
+      transition: background 0.1s;
+    }
+
+    .chip-innovation {
+      background: #fff0e0;
+      color: #b85c00;
+      border-left: 2px solid #f4a261;
+    }
+
+    .core-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .core-item {
+      background: #f9fbfd;
+      padding: 0.7rem 1rem;
+      border-radius: 1.2rem;
+      border: 1px solid #e2edf2;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .core-name {
+      font-weight: 600;
+      color: #0f2f3b;
+      font-size: 0.95rem;
+      min-width: 140px;
+    }
+
+    .core-desc {
+      font-size: 0.85rem;
+      color: #2c5a6e;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, #cbdde6, transparent);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #cde2ec;
+      color: #3d6e82;
+    }
+
+    /* indicators & responsiveness */
+    @media (min-width: 720px) {
+      .container {
+        padding: 1.5rem 2rem 3rem;
+      }
+      .core-item {
+        flex-wrap: nowrap;
+      }
+      .core-name {
+        width: 180px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .grade-header h2 {
+        font-size: 1.4rem;
+      }
+      .stats-bar {
+        gap: 1rem;
+      }
+      .stat {
+        font-size: 0.9rem;
+        padding: 0.3rem 0.9rem;
+      }
+    }
+
+    button, .grade-header {
+      user-select: none;
+    }
+
+    .btn-small {
+      background: none;
+      border: none;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>🤖 EduRobo India</h1>
+    <div class="tagline">Shaping Future Innovators</div>
+    <div class="stats-bar">
+      <div class="stat">📚 12 Grades</div>
+      <div class="stat">⚙️ 60+ Modules</div>
+      <div class="stat">💡 25+ Projects</div>
+      <div class="stat">🌟 5 Learning Stages</div>
+    </div>
+    <p style="margin-top: 1.2rem; font-size: 0.9rem;">Complete AI & Robotics Curriculum — Class 1 to 12<br>📱 Tap any grade to expand & explore</p>
+  </div>
+
+  <div class="grade-grid" id="gradeGrid">
+    <!-- All grade data injected with JS for clarity & maintainability -->
+  </div>
+
+  <div class="footer">
+    <p>🧠 Empowering young minds with hands-on AI & Robotics education</p>
+    <p style="font-size: 0.8rem; margin-top: 0.5rem;">EduRobo India — Complete program from electronics to MicroPython & AI</p>
+  </div>
+</div>
+
+<script>
+  // Curriculum data organized exactly as original but optimized for mobile + UI
+  const gradesData = [
+    { name: "CLASS 1", sub: "Introduction to Robotics & Basic Electronics",
+      core: [
+        "Meet the Robot — Learn types of robots, paint your own robot.",
+        "Simple Study Lamp — Battery and power board basics.",
+        "Play with Buzzer — Positive/negative terminals & sound.",
+        "Table Fan — DC motor assembly and connections.",
+        "Typing with Tux — Keyboard skills & letter recognition."
+      ],
+      innovation: []
+    },
+    { name: "CLASS 2", sub: "Controls & Patterns",
+      core: [
+        "Explore the Robot — Compare sensors / actuators to human body.",
+        "Brightness-Controlled Lamp — Potentiometer circuit logic.",
+        "Sound Volume Controller — Potentiometer with buzzer.",
+        "Speed Controller Fan — Motor speed control logic.",
+        "Typing Tux — Shortcut keys (Caps Lock, Shift, Ctrl)."
+      ],
+      innovation: []
+    },
+    { name: "CLASS 3", sub: "Motors, Sensors & Block-Based Coding",
+      core: [
+        "Robot & Motors — DC, geared, servo, stepper motors.",
+        "Simple Car — Geared motor movement & direction.",
+        "Water Level Indicator — Buzzer & water conservation.",
+        "Automatic Night Light — LDR sensor automation.",
+        "Introduction to Drones — Components & real uses.",
+        "Scratch Programming — Move the sprite (logic)."
+      ],
+      innovation: []
+    },
+    { name: "CLASS 4", sub: "Advanced Sensing & Movement",
+      core: [
+        "Robot & Sensors — LDR, IR, flame sensors.",
+        "Smart Blind Stick — IR & buzzer assistive tech.",
+        "Fire Alarm System — Flame sensor real life use.",
+        "Simple Robotics Car (L293D) — Motor driver 4-direction.",
+        "Explore a Drone — Propellers, motors, batteries.",
+        "Scratch — Jumping Panda (loops & conditionals)."
+      ],
+      innovation: ["Laser Security System", "Automatic Water Dispenser", "Anti-Sleep Alarm System"]
+    },
+    { name: "CLASS 5", sub: "Autonomous Vehicles & Advanced Logic",
+      core: [
+        "Sensor comparison — Fire alarm project.",
+        "Fire Detecting Car — Moves away from heat.",
+        "Obstacle Detecting Car — IR distance sensing.",
+        "Smart Solar Tracking — LDR sun tracking.",
+        "Learn to Fly a Drone — Practical flight experience.",
+        "Scratch — Advanced Game Logic (variables & restart)."
+      ],
+      innovation: ["Light Follower Car", "Spy Robot", "Don't Touch Me Robot"]
+    },
+    { name: "CLASS 6", sub: "Introduction to Arduino & IoT",
+      core: [
+        "Arduino Basics — Board, pins, IDE install.",
+        "LED Blinking — First C++ (setup & loop).",
+        "Multiple GPIO — LED + Buzzer control.",
+        "Soil Moisture Sensor — digitalRead + Serial Monitor.",
+        "Smart Goggles — Ultrasonic wearable aid."
+      ],
+      innovation: ["Traffic Light Simulation", "Hilly Area Safe Driving", "Smart Garden", "BSRF Border Security"]
+    },
+    { name: "CLASS 7", sub: "Advanced Automation & Wireless Control",
+      core: [
+        "Analog vs Digital — PWM & LED brightness.",
+        "Smart Dustbin — Servo + ultrasonic touchless.",
+        "Programmable Car — Movement logic coding.",
+        "Obstacle Avoiding Robot — Real-time decisions.",
+        "Smart Home (IoT) — ESP32/NodeMCU app control."
+      ],
+      innovation: ["Smart Train Gate", "Robotic Human Hand", "Human Following Suitcase", "RFID Door Lock"]
+    },
+    { name: "CLASS 8", sub: "AIoT & Complex Robotic Systems",
+      core: [
+        "MQ Gas Detection — Sensor calibration & alerts.",
+        "Line Follower Robot — 5-Array IR tracking.",
+        "WiFi-Controlled Car — Client-server ESP32.",
+        "AIoT Smart Helmet — Alcohol + wear detection.",
+        "Simulated Satellite — Telemetry data transfer."
+      ],
+      innovation: ["Welcome Robot", "Prosthetic Hand", "Smart Bridge", "Dancing Robot"]
+    },
+    { name: "CLASS 9 & 10", sub: "Embedded Vision & Telegram API",
+      core: [
+        "Arduino Programming Mastery — GPIO patterns.",
+        "Reactive Mechanisms — Robotic hand (within 10cm close).",
+        "IoT Messaging — DHT11 to Telegram bot.",
+        "Car Accident Detection — Pressure sensor + Telegram alerts."
+      ],
+      innovation: ["Color Recognition (ESP32-CAM)", "Smart Color Card Detection", "Ball Sorting Robot"]
+    },
+    { name: "CLASS 11 & 12", sub: "MicroPython, Web Servers & AI",
+      core: [
+        "MicroPython Setup — Firmware + Thonny IDE.",
+        "ESP32 Web Server — Python sockets webpage.",
+        "Relay Module Integration — AC appliance control.",
+        "RFID Attendance System — Google Sheets logging."
+      ],
+      innovation: ["Water Wastage Alert", "Face Expression Detector — Edge Impulse / TensorFlow Lite"]
+    }
+  ];
+
+  function buildUI() {
+    const grid = document.getElementById('gradeGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    gradesData.forEach((grade, idx) => {
+      const card = document.createElement('div');
+      card.className = 'grade-card';
+
+      // Header (collapsible trigger)
+      const header = document.createElement('div');
+      header.className = 'grade-header';
+      header.setAttribute('data-idx', idx);
+      header.innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; width: 100%; gap: 0.5rem;">
+          <div>
+            <h2>${grade.name}</h2>
+            <div class="grade-sub">${grade.sub}</div>
+          </div>
+          <span class="toggle-icon">▼</span>
+        </div>
+      `;
+
+      // Wrapper that collapses
+      const wrapper = document.createElement('div');
+      wrapper.className = 'modules-wrapper';
+
+      // Inner content
+      const innerDiv = document.createElement('div');
+      innerDiv.className = 'modules-inner';
+
+      // Core modules
+      let coreHtml = `<div class="section-title">📘 Core Modules</div><div class="core-list">`;
+      grade.core.forEach(coreItem => {
+        // split title and description heuristically if not already custom
+        let title = coreItem;
+        let desc = '';
+        if (coreItem.includes('—')) {
+          const parts = coreItem.split('—');
+          title = parts[0].trim();
+          desc = parts[1].trim();
+        } else if (coreItem.includes('–')) {
+          const parts = coreItem.split('–');
+          title = parts[0].trim();
+          desc = parts[1].trim();
+        } else {
+          desc = 'Hands-on learning module';
+        }
+        coreHtml += `
+          <div class="core-item">
+            <span class="core-name">${escapeHtml(title)}</span>
+            <span class="core-desc">${escapeHtml(desc)}</span>
+          </div>
+        `;
+      });
+      coreHtml += `</div>`;
+
+      // Innovation projects
+      let innovationHtml = '';
+      if (grade.innovation && grade.innovation.length) {
+        innovationHtml = `<div class="section-title">💡 Innovation Challenges (Events)</div><div class="chip-list">`;
+        grade.innovation.forEach(proj => {
+          innovationHtml += `<span class="chip chip-innovation">✨ ${escapeHtml(proj)}</span>`;
+        });
+        innovationHtml += `</div>`;
+      }
+
+      innerDiv.innerHTML = coreHtml + innovationHtml;
+      wrapper.appendChild(innerDiv);
+      card.appendChild(header);
+      card.appendChild(wrapper);
+      grid.appendChild(card);
+
+      // Add click listener on header only
+      header.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = wrapper.classList.contains('open');
+        // close all others for cleaner UX? (optional but nice)
+        if (!isOpen) {
+          document.querySelectorAll('.modules-wrapper').forEach(w => w.classList.remove('open'));
+          document.querySelectorAll('.toggle-icon').forEach(icon => icon.textContent = '▼');
+        }
+        wrapper.classList.toggle('open');
+        const iconSpan = header.querySelector('.toggle-icon');
+        if (wrapper.classList.contains('open')) {
+          iconSpan.textContent = '▲';
+        } else {
+          iconSpan.textContent = '▼';
+        }
+      });
+    });
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+      return c;
+    });
+  }
+
+  buildUI();
+</script>
+</body>
+</html>
